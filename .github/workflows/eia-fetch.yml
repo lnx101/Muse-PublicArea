@@ -42,7 +42,13 @@ jobs:
                       return data
                   except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as e:
                       last = e
-                      print(f"attempt {attempt+1} failed for {series}: {type(e).__name__}")
+                      code = getattr(e, "code", "")
+                      body = ""
+                      try:
+                          body = e.read()[:300].decode("utf-8", "replace")
+                      except Exception:
+                          pass
+                      print(f"attempt {attempt+1} failed for {series}: {type(e).__name__} {code} {body[:200]}")
                       time.sleep(10 * (attempt + 1))
               raise SystemExit(f"EIA fetch failed for {series}: {type(last).__name__}")
           payload = {
