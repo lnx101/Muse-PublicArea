@@ -1,0 +1,74 @@
+name: EIA inventories fetch
+on:
+  schedule:
+    - cron: "0 18 * * 3"
+    - cron: "0 18 * * 4"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eia-fetch
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch EIA weekly inventories
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.parse, urllib.error, datetime, sys
+          key = os.environ.get("EIA_API_KEY", "")
+          if not key:
+              sys.exit("EIA_API_KEY secret is missing")
+          def get(path, series):
+              params = {"api_key": key, "frequency": "weekly", "data[0]": "value",
+                        "facets[series][]": series, "sort[0][column]": "period",
+                        "sort[0][direction]": "desc", "offset": 0, "length": 12}
+              url = "https://api.eia.gov/v2" + path + "?" + urllib.parse.urlencode(params)
+              last = None
+              for attempt in range(3):
+                  try:
+                      req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                      with urllib.request.urlopen(req, timeout=30) as r:
+                          data = json.load(r)["response"]["data"]
+                      if not data or "period" not in data[0] or "value" not in data[0]:
+                          raise ValueError(f"unexpected payload for {series}")
+                      return data
+                  except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as e:
+                      last = e
+                      print(f"attempt {attempt+1} failed for {series}: {type(e).__name__}")
+                      time.sleep(10 * (attempt + 1))
+              raise SystemExit(f"EIA fetch failed for {series}: {type(last).__name__}")
+          payload = {
+              "crude_stocks_excl_spr_thousand_bbl": get("/petroleum/stoc/wstk/data/", "WCESTUS1"),
+              "natgas_storage_lower48_bcf": get("/natural-gas/stor/wkly/data/", "NW2_EPG0_SWO_R48_BCF"),
+          }
+          path = "data/eia-inventories.json"
+          old = None
+          if os.path.exists(path):
+              try:
+                  old = json.load(open(path))
+              except Exception:
+                  old = None
+          old_payload = {k: old.get(k) for k in payload} if isinstance(old, dict) else None
+          if old_payload == payload:
+              print("no change, nothing to commit")
+              sys.exit(0)
+          out = {"fetched_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(), **payload}
+          os.makedirs("data", exist_ok=True)
+          with open(path, "w") as f:
+              json.dump(out, f, indent=1)
+          for name, rows in payload.items():
+              print(name, rows[0]["period"], rows[0]["value"])
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/eia-inventories.json
+          git diff --cached --quiet || git commit -m "EIA inventories update"
+          git push
