@@ -14,8 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - name: Clone repo manually
+        run: git clone --depth 1 https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git repo
       - name: Fetch EIA weekly inventories
+        working-directory: repo
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
         run: |
@@ -40,7 +42,6 @@ jobs:
                       return data
                   except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as e:
                       last = e
-                      # Never print the URL: it carries the key.
                       print(f"attempt {attempt+1} failed for {series}: {type(e).__name__}")
                       time.sleep(10 * (attempt + 1))
               raise SystemExit(f"EIA fetch failed for {series}: {type(last).__name__}")
@@ -67,6 +68,7 @@ jobs:
               print(name, rows[0]["period"], rows[0]["value"])
           PY
       - name: Commit if changed
+        working-directory: repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
