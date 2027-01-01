@@ -20,6 +20,13 @@ a{color:var(--blu);text-decoration:none}
 .map{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;overflow-x:auto}
 .bar{height:10px;background:#1c2836;border-radius:99px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--acc)}
 .win{color:var(--grn)}.lose{color:var(--red)}
+.mchain{display:none}
+@media(max-width:640px){.map{display:none}.mchain{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.mnode{display:block;width:100%;text-align:center;background:#1c2836;color:var(--tx);border:1.5px solid var(--acc);border-radius:12px;padding:12px 10px;font:inherit;font-size:16px;cursor:pointer}
+.mnode small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.marrow{text-align:center;color:var(--acc);font-size:18px;line-height:1.2;padding:3px 0}
+.mlayer{color:var(--mut);font-size:13px;font-weight:700;margin:12px 2px 6px}
+.mnode.miss{background:#241a3a;border-color:#c4a7ff}}
 @media(max-width:640px){h1{font-size:26px}th,td{padding:8px;font-size:14px}}
 </style></head><body><div class="wrap">
 <p class="small"><a href="../index.html">← הדסק</a> · עודכן 1.1.2027 · מפת שרשרת ראשונה</p>
@@ -53,6 +60,7 @@ a{color:var(--blu);text-decoration:none}
 <path d="M510 320 L610 250"/><path d="M470 320 L370 250"/><path d="M550 320 L850 250"/>
 </g>
 </svg></div>
+<div class="mchain" aria-label="מפת שרשרת"><div class="mlayer">שכבת הביקוש</div><button class="mnode" data-node="הייפרסקיילרים" style="border-color:#ffb454">הייפרסקיילרים<small>capex AI</small></button><div class="marrow">↓</div><button class="mnode" data-node="ORCL Oracle" style="border-color:#7cc4ff">ORCL Oracle<small>התחייבויות · RPO</small></button><div class="marrow">↓</div><button class="mnode" data-node="MU Micron" style="border-color:#ff6b6b">MU Micron<small>HBM · זיכרון</small></button><div class="marrow">↓</div><button class="mnode" data-node="VST Vistra" style="border-color:#3ddc97">VST Vistra<small>חשמל · גרעין</small></button><div class="mlayer">השכבה שמתחת: מימון, חומרים, אנרגיה</div><button class="mnode" data-node="מימון וחוב" style="border-color:#ffd166">מימון וחוב<small>10Y 5.21%</small></button><div class="marrow">↓</div><button class="mnode" data-node="FCX Freeport" style="border-color:#ffb454">FCX Freeport<small>נחושת · מכס 15%</small></button><div class="marrow">↓</div><button class="mnode" data-node="ET Energy Transfer" style="border-color:#7cc4ff">ET Energy Transfer<small>גז · צינורות</small></button><div class="marrow">↓</div><button class="mnode" data-node="הורמוז · OXY" style="border-color:#ff6b6b">הורמוז · OXY<small>ברנט 90.33 · טריגר 95</small></button><div class="marrow">┆</div><button class="mnode miss" data-node="החתיכה החסרה">החתיכה החסרה<small>מה לא נאמר בגלוי?</small></button></div>
 <div id="nodePanel" class="card" style="margin-top:14px;border-color:var(--acc)"><h3 id="npTitle">לחץ על צומת במפה</h3><p id="npBody" class="small">כל צומת פותח את תפקידו בשרשרת, העוגן המספרי, ומה יקרה לו בכל סוף. במגע באייפון אותו דבר.</p></div>
 <script>
 const NODES={
@@ -74,6 +82,12 @@ document.querySelectorAll('.map svg rect').forEach(r=>{
   document.getElementById('nodePanel').scrollIntoView({behavior:'smooth',block:'nearest'});
  });
 });
+document.querySelectorAll('.mnode').forEach(b=>b.addEventListener('click',()=>{
+ const t=b.dataset.node;
+ document.getElementById('npTitle').textContent=t;
+ document.getElementById('npBody').textContent=NODES[t]||'צומת בשרשרת.';
+ document.getElementById('nodePanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+}));
 </script>
 <p class="small">קריאה מימין לשמאל: ביקוש AI מושך התחייבויות ענן, אלה מושכות זיכרון וחשמל, ומתחת הכול יושבים מימון, נחושת, גז ונתיבי אנרגיה. קו מקווקו = השערה על חוליה נסתרת.</p>
 
