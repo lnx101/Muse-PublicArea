@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מפת שרשרת — הדסק</title>
+<style>
+:root{--bg:#0b0f14;--card:#121922;--tx:#e8eef5;--mut:#93a4b5;--acc:#ffb454;--grn:#3ddc97;--red:#ff6b6b;--yel:#ffd166;--blu:#7cc4ff;--line:#22303f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 520px at 85% -10%,#1d2c42 0,transparent 60%),radial-gradient(800px 420px at 0 0,#2a2113 0,transparent 55%),var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65}
+.wrap{max-width:1020px;margin:auto;padding:20px 16px 60px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.18;letter-spacing:-.5px;margin:10px 0 8px}h2{font-size:22px;margin:36px 0 12px;border-bottom:2px solid var(--acc);padding-bottom:6px}
+.sub,.small{color:var(--mut)}.small{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:linear-gradient(160deg,#141e2b,#101722);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .18s,border-color .18s}.card:hover{transform:translateY(-3px);border-color:#38506e}
+.card h3{margin:0 0 6px;font-size:18px}
+.tick{color:var(--acc);font-weight:800;direction:ltr;unicode-bidi:isolate}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.hyp{background:#2a2140;color:#c4a7ff}.fact{background:#123527;color:var(--grn)}.watch{background:#3a3115;color:var(--yel)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;min-width:130px}th{color:var(--acc)}
+a{color:var(--blu);text-decoration:none}
+.map{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;overflow-x:auto}
+.bar{height:10px;background:#1c2836;border-radius:99px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--acc)}
+.win{color:var(--grn)}.lose{color:var(--red)}
+@media(max-width:640px){h1{font-size:26px}th,td{padding:8px;font-size:14px}}
+</style></head><body><div class="wrap">
+<p class="small"><a href="../index.html">← הדסק</a> · עודכן 1.1.2027 · מפת שרשרת ראשונה</p>
+<h1>מפת שרשרת: מי מחובר למי, ומה הסופים האפשריים</h1>
+<p class="sub">חברות אינן מניות מנותקות, הן צמתים בשרשרת. אחת מתחייבת בלי מזומן זמין, השנייה חייבת למכור כדי להראות למשקיעים שהיא סגורה על הייפרסקיילרים. מהקשר הזה נפתחים עשרות סופים אפשריים, וכל סוף מושך עוד שחקנים למגרש: מי נהנה, מי סובל. שם הדבש. מה שנראה בגלוי הוא כ־30% ממה שקורה; החתיכות החסרות מסומנות כאן כהשערות, לא כעובדות.</p>
+
+<h2>השרשרת המרכזית</h2>
+<div class="map">
+<svg viewBox="0 0 960 430" width="100%" role="img" aria-label="מפת שרשרת" style="min-width:720px">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#ffb454"/></marker></defs>
+<g font-family="Arial" font-size="15" fill="#e8eef5" text-anchor="middle">
+<rect x="760" y="30" width="180" height="64" rx="12" fill="#1c2836" stroke="#ffb454"/><text x="850" y="57">הייפרסקיילרים</text><text x="850" y="79" fill="#93a4b5" font-size="13">capex AI</text>
+<rect x="520" y="30" width="180" height="64" rx="12" fill="#1c2836" stroke="#7cc4ff"/><text x="610" y="57">ORCL Oracle</text><text x="610" y="79" fill="#93a4b5" font-size="13">התחייבויות · RPO</text>
+<rect x="280" y="30" width="180" height="64" rx="12" fill="#1c2836" stroke="#ff6b6b"/><text x="370" y="57">MU Micron</text><text x="370" y="79" fill="#93a4b5" font-size="13">HBM · זיכרון</text>
+<rect x="40" y="30" width="180" height="64" rx="12" fill="#1c2836" stroke="#3ddc97"/><text x="130" y="57">VST Vistra</text><text x="130" y="79" fill="#93a4b5" font-size="13">חשמל · גרעין</text>
+<rect x="760" y="180" width="180" height="64" rx="12" fill="#1c2836" stroke="#ffd166"/><text x="850" y="207">מימון וחוב</text><text x="850" y="229" fill="#93a4b5" font-size="13">10Y 5.21%</text>
+<rect x="520" y="180" width="180" height="64" rx="12" fill="#1c2836" stroke="#ffb454"/><text x="610" y="207">FCX Freeport</text><text x="610" y="229" fill="#93a4b5" font-size="13">נחושת · מכס 15%</text>
+<rect x="280" y="180" width="180" height="64" rx="12" fill="#1c2836" stroke="#7cc4ff"/><text x="370" y="207">ET Energy Transfer</text><text x="370" y="229" fill="#93a4b5" font-size="13">גז · צינורות</text>
+<rect x="40" y="180" width="180" height="64" rx="12" fill="#1c2836" stroke="#ff6b6b"/><text x="130" y="207">הורמוז · OXY</text><text x="130" y="229" fill="#93a4b5" font-size="13">ברנט 90.33 · טריגר 95</text>
+<rect x="400" y="320" width="220" height="64" rx="12" fill="#241a3a" stroke="#c4a7ff"/><text x="510" y="347">החתיכה החסרה</text><text x="510" y="369" fill="#c4a7ff" font-size="13">מה לא נאמר בגלוי?</text>
+</g>
+<g stroke="#ffb454" stroke-width="2" fill="none">
+<path d="M760 62 L706 62" marker-end="url(#ar)"/><path d="M520 62 L466 62" marker-end="url(#ar)"/>
+<path d="M280 62 L226 62" marker-end="url(#ar)"/>
+<path d="M850 94 L850 174" marker-end="url(#ar)"/><path d="M760 212 L706 212" marker-end="url(#ar)"/>
+<path d="M520 212 L466 212" marker-end="url(#ar)"/><path d="M280 212 L226 212" marker-end="url(#ar)"/>
+<path d="M610 94 L610 174" marker-end="url(#ar)"/><path d="M370 94 L370 174" marker-end="url(#ar)"/>
+<path d="M130 94 L130 174" marker-end="url(#ar)"/>
+</g>
+<g stroke="#c4a7ff" stroke-width="1.5" stroke-dasharray="5 5" fill="none">
+<path d="M510 320 L610 250"/><path d="M470 320 L370 250"/><path d="M550 320 L850 250"/>
+</g>
+</svg></div>
+<div id="nodePanel" class="card" style="margin-top:14px;border-color:var(--acc)"><h3 id="npTitle">לחץ על צומת במפה</h3><p id="npBody" class="small">כל צומת פותח את תפקידו בשרשרת, העוגן המספרי, ומה יקרה לו בכל סוף. במגע באייפון אותו דבר.</p></div>
+<script>
+const NODES={
+"הייפרסקיילרים":"מקור הביקוש. capex AI הוא הברז שמזין את כל השרשרת; האטה אחת כאן מדביקה את כולם.",
+"ORCL Oracle":"המתחייבת: RPO $638B, capex $30.8B, תזרים חופשי -$24.4B. ביקוש חזק, מימון הוא השאלה.",
+"MU Micron":"החייבת למכור: HBM מכור מראש ל-2027, אבל המניה מתחת לסטופ $764. תזה חיה, עסקה מתה.",
+"VST Vistra":"צוואר הבקבוק: חוסר PJM של 16,313MW וחוזה Amazon של 1,872MW. חשמל לפני שבבים.",
+"מימון וחוב":"המשתנה הרוחבי: 10Y ב-5.21%. כל התחייבות בלי מזומן מתומחרת מולו.",
+"FCX Freeport":"המדיניות כמחיר: מכס נחושת 15% מהיום. נחושת היא החיווט של כל מרכז נתונים.",
+"ET Energy Transfer":"מולקולת הגז: צינורות וחלוקה 7.0%, גיבוי לחשמל AI וסיפור LNG אירופי.",
+"הורמוז · OXY":"נתיב האנרגיה: ברנט 90.33, טריגר 95. פרמיה מתפוררת כל עוד הזרימה לא נעצרת.",
+"החתיכה החסרה":"מה לא נאמר בגלוי: תנאי מימון, מחירי HBM סגורים, תורי חיבור לרשת. שם הדבש."};
+document.querySelectorAll('.map svg rect').forEach(r=>{
+ r.style.cursor='pointer';
+ r.addEventListener('click',()=>{
+  const t=r.nextElementSibling?r.nextElementSibling.textContent:'';
+  document.getElementById('npTitle').textContent=t;
+  document.getElementById('npBody').textContent=NODES[t]||'צומת בשרשרת.';
+  document.getElementById('nodePanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+});
+</script>
+<p class="small">קריאה מימין לשמאל: ביקוש AI מושך התחייבויות ענן, אלה מושכות זיכרון וחשמל, ומתחת הכול יושבים מימון, נחושת, גז ונתיבי אנרגיה. קו מקווקו = השערה על חוליה נסתרת.</p>
+
+<h2>הצמתים, עם עוגנים</h2>
+<div class="grid">
+<div class="card"><h3><span class="tick">ORCL</span> Oracle — המתחייבת</h3><span class="badge fact">עובדה מהדוח</span>
+<p>הכנסות <span class="num">$22.1B</span>, OCI <span class="num">$10.0B (+146%)</span>, RPO <span class="num">$638B</span> בירידה רבעונית, capex <span class="num">$30.8B</span>, תזרים חופשי <span class="num">-$24.4B</span>. ביקוש התחזק, תשואה על הון נחלשה.</p>
+<p class="small">תפקיד בשרשרת: מתחייבת קדימה, מממנת אחר כך. כל עיכוב במימון או בלקוח אחד גדול מדביק את כל מי שמתחתיה.</p></div>
+<div class="card"><h3><span class="tick">MU</span> Micron — החייבת למכור</h3><span class="badge watch">תזה חיה, עסקה מתה</span>
+<p>סגירה <span class="num">$698.22</span>, מתחת לסטופ <span class="num">$764</span>. ערך משוקלל <span class="num">$857</span>. HBM מכור מראש ל־2027, DRAM קונבנציונלי מאט, NAND יורד <span class="num">3–8%</span> ברבעון הראשון לפי TrendForce.</p>
+<p class="small">תפקיד בשרשרת: חייבת להראות סגירה על הייפרסקיילרים. אם לקוח ענן אחד מהסס, סיפור ה־HBM כולו מתומחר מחדש.</p></div>
+<div class="card"><h3><span class="tick">VST</span> Vistra — צוואר הבקבוק</h3><span class="badge fact">תזה חיה</span>
+<p>PJM נסגר בתקרה, חוסר <span class="num">16,313MW</span>. חוזה Amazon גרעיני <span class="num">1,872MW</span> ל־20 שנה בתוקף מ־1.1.2027. יעד <span class="num">$185</span>, סטופ מתחת <span class="num">$128</span>.</p>
+<p class="small">תפקיד בשרשרת: כל שרת נוסף צריך חשמל לפני שהוא צריך שבב. מי שמחזיק ייצור קיים גובה שכר דירה.</p></div>
+<div class="card"><h3><span class="tick">FCX</span> Freeport — המדיניות כמחיר</h3><span class="badge fact">תזה חיה</span>
+<p>מכס נחושת מזוקקת <span class="num">15%</span> מ־1.1.2027, <span class="num">30%</span> מ־2028. סגירה <span class="num">$56.30 (+12.53%)</span>, יעד <span class="num">$64</span>, סטופ מתחת <span class="num">$48.50</span>.</p>
+<p class="small">תפקיד בשרשרת: נחושת היא החיווט של כל מרכז נתונים וכל רשת. מכס הופך גיאולוגיה אמריקאית לפרמיה, ומלאי ~<span class="num">1.7Mt</span> הוא הבלם.</p></div>
+<div class="card"><h3><span class="tick">ET</span> · <span class="tick">OXY</span> · <span class="tick">NEE</span> — מולקולת הגז</h3><span class="badge watch">מעקב</span>
+<p>ET: ערך <span class="num">$23.0</span> מול <span class="num">$19.58</span>, חלוקה <span class="num">7.0%</span>, אבל MLP עם K-1. OXY: ערך <span class="num">$63.7</span> מול <span class="num">$53.06</span>, תלוי בזרימת הורמוז. NEE: תמיכה <span class="num">80–82</span> היא הכניסה, סגירה מתחת <span class="num">79</span> מבטלת.</p>
+<p class="small">תפקיד בשרשרת: גז הוא הגיבוי של חשמל ל־AI כשגרעין לא מספיק, וגם סיפור ה־LNG האירופי אחרי איסור רוסי מ־1.1.2027.</p></div>
+<div class="card"><h3>מימון — המשתנה הרוחבי</h3><span class="badge fact">עובדה</span>
+<p>תשואת 10 שנים <span class="num">5.21%</span>, סגירת סוף שנה ראשונה מעל <span class="num">5%</span> מאז 2001. S&amp;P 500 סגר שנה ב־<span class="num">7,265.61</span>.</p>
+<p class="small">תפקיד בשרשרת: כל התחייבות בלי מזומן מתומחרת מול 5.21%. עליית תשואה נוספת היא טריגר רוחבי לכל הצמתים בבת אחת.</p></div>
+</div>
+
+<h2>סופים אפשריים</h2>
+<table><tr><th>סוף</th><th>הסתברות</th><th>טריגר</th><th>נהנים</th><th>סובלים</th></tr>
+<tr><td><b>השרשרת מחזיקה</b> — capex ממשיך, מימון נסגר, HBM וחשמל נמכרים מראש</td><td><span class="num">38%</span><div class="bar"><i style="width:38%"></i></div></td><td>MU סגירה מעל <span class="num">$806.37</span>; ORCL תזרים מתייצב</td><td class="win">MU, VST, FCX, ET</td><td class="lose">מי שמחוץ לשרשרת, שורטים על AI</td></tr>
+<tr><td><b>סדק מימון</b> — התחייבות אחת גדולה לא ממומנת בזמן, שרשרת ההזמנות קופאת</td><td><span class="num">27%</span><div class="bar"><i style="width:27%"></i></div></td><td>10Y מעל <span class="num">5.5%</span> או הנפקת חוב כושלת של שחקן ענן</td><td class="win">מזומן, VST עם חוזים חתומים</td><td class="lose">ORCL, MU, ספקי ציוד</td></tr>
+<tr><td><b>צוואר בקבוק פיזי מנצח</b> — חשמל ונחושת הם המחיר, לא השבב</td><td><span class="num">20%</span><div class="bar"><i style="width:20%"></i></div></td><td>מכרז PJM הבא שוב בתקרה; פרמיית נחושת אמריקאית מתרחבת</td><td class="win">VST, FCX, ET, NEE</td><td class="lose">הייפרסקיילרים, צרכני חשמל תעשייתיים</td></tr>
+<tr><td><b>שוק אנרגיה נשבר</b> — הורמוז נסגר באמת, ברנט מעל טריגר</td><td><span class="num">15%</span><div class="bar"><i style="width:15%"></i></div></td><td>ברנט סגירה מעל <span class="num">$95</span> עם עצירת זרימה מאומתת</td><td class="win">OXY, ET, יצרני גז אמריקאי</td><td class="lose">תעופה, כימיה, אירופה, כל שרשרת ה־AI דרך עלות חשמל</td></tr>
+</table>
+<p class="small">הסתברויות הן אומדני דסק, סכומן 100%, ומתעדכנות רק כשטריגר מתממש או מתבטל.</p>
+
+<h2>החתיכות החסרות — השערות</h2>
+<div class="grid">
+<div class="card"><span class="badge hyp">השערה</span><h3>מי מממן את ההתחייבויות באמת?</h3><p>ה־RPO גלוי, תנאי המימון לא. אם המימון הוא חוב פרטי עם תנאי יציאה, הסדק יופיע קודם בשוק האשראי, לא בדוח רבעוני. מעקב: מרווחי אשראי של שחקני ענן ומרכזי נתונים.</p></div>
+<div class="card"><span class="badge hyp">השערה</span><h3>כמה HBM באמת סגור, ובאיזה מחיר?</h3><p>״מכור מראש ל־2027״ גלוי, המחיר והגמישות לא. אם החוזים גמישים כלפי מטה, ירידת DRAM קונבנציונלי תדלוף ל־HBM מהר מהצפוי.</p></div>
+<div class="card"><span class="badge hyp">השערה</span><h3>חשמל לפני שבבים</h3><p>ייתכן שהמגבלה האמיתית של גל ה־AI הבא אינה שבבים אלא חיבור לרשת: תורים, שנאים, נחושת. אם כן, VST ו־FCX הן לא ״נגזרות AI״ אלא השער עצמו.</p></div>
+<div class="card"><span class="badge hyp">השערה</span><h3>צוק האדמות הנדירות ב־10.1</h3><p>אין הודעת הארכה מסין. אם ההגבלה חוזרת, שרשרת המנועים, הרובוטיקה וההגנה מתומחרת מחדש לפני שזה מגיע לכותרות.</p></div>
+</div>
+
+<h2>שאלת הדסק על המפה הזו</h2>
+<p>האם יכולנו לראות את גל הזיכרון של 2026 מוקדם יותר, מהשרשרת ולא מהמחיר? מה הגל הבא שהמפה מראה לפני שהוא מתומחר? ואיזה שחקן עדיין לא על המגרש שלנו, אבל הסוף הבא יכניס אותו?</p>
+<p class="small">מחקר ציבורי ממקורות מאומתים בלבד, השערות מסומנות כהשערות. אינו ייעוץ השקעות אישי. <a href="../index.html">חזרה לדסק ←</a></p>
+</div></body></html>
