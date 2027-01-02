@@ -1,136 +1,175 @@
-<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>מפת שרשרת — הדסק</title>
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הדסק — ניתוח יומי חי</title>
 <style>
-:root{--bg:#0b0f14;--card:#121922;--tx:#e8eef5;--mut:#93a4b5;--acc:#ffb454;--grn:#3ddc97;--red:#ff6b6b;--yel:#ffd166;--blu:#7cc4ff;--line:#22303f}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 520px at 85% -10%,#1d2c42 0,transparent 60%),radial-gradient(800px 420px at 0 0,#2a2113 0,transparent 55%),var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65}
-.wrap{max-width:1020px;margin:auto;padding:20px 16px 60px}
-h1{font-size:clamp(28px,5vw,42px);line-height:1.18;letter-spacing:-.5px;margin:10px 0 8px}h2{font-size:22px;margin:36px 0 12px;border-bottom:2px solid var(--acc);padding-bottom:6px}
-.sub,.small{color:var(--mut)}.small{font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.card{background:linear-gradient(160deg,#141e2b,#101722);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .18s,border-color .18s}.card:hover{transform:translateY(-3px);border-color:#38506e}
-.card h3{margin:0 0 6px;font-size:18px}
-.tick{color:var(--acc);font-weight:800;direction:ltr;unicode-bidi:isolate}
-.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
-.hyp{background:#2a2140;color:#c4a7ff}.fact{background:#123527;color:var(--grn)}.watch{background:#3a3115;color:var(--yel)}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;display:block;overflow-x:auto}
-th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;min-width:130px}th{color:var(--acc)}
-a{color:var(--blu);text-decoration:none}
-.map{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;overflow-x:auto}
-.bar{height:10px;background:#1c2836;border-radius:99px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--acc)}
-.win{color:var(--grn)}.lose{color:var(--red)}
-.mchain{display:none}
-@media(max-width:640px){.map{display:none}.mchain{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.mnode{display:block;width:100%;text-align:center;background:#1c2836;color:var(--tx);border:1.5px solid var(--acc);border-radius:12px;padding:12px 10px;font:inherit;font-size:16px;cursor:pointer}
-.mnode small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
-.marrow{text-align:center;color:var(--acc);font-size:18px;line-height:1.2;padding:3px 0}
-.mlayer{color:var(--mut);font-size:13px;font-weight:700;margin:12px 2px 6px}
-.mnode.miss{background:#241a3a;border-color:#c4a7ff}}
-@media(max-width:640px){h1{font-size:26px}th,td{padding:8px;font-size:14px}}
-</style></head><body><div class="wrap">
-<p class="small"><a href="../index.html">← הדסק</a> · עודכן 1.1.2027 · מפת שרשרת ראשונה</p>
-<h1>מפת שרשרת: מי מחובר למי, ומה הסופים האפשריים</h1>
-<p class="sub">חברות אינן מניות מנותקות, הן צמתים בשרשרת. אחת מתחייבת בלי מזומן זמין, השנייה חייבת למכור כדי להראות למשקיעים שהיא סגורה על הייפרסקיילרים. מהקשר הזה נפתחים עשרות סופים אפשריים, וכל סוף מושך עוד שחקנים למגרש: מי נהנה, מי סובל. שם הדבש. מה שנראה בגלוי הוא כ־30% ממה שקורה; החתיכות החסרות מסומנות כאן כהשערות, לא כעובדות.</p>
+/* Idea: a cut through the chain. Surface = price/headline, depth = financing, materials, energy.
+   Bold thing: strata bands; pressure travels down them. Colors: copper=materials, crude=energy,
+   silicon=chips, paper=reading. Signals only: white=here, yellow=affected, pale blue=cause.
+   Type: Karantina titles, IBM Plex Sans Hebrew text. Layout: one stage, one quiet panel. */
+@import url('https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=IBM+Plex+Sans+Hebrew:wght@400;600;800&display=swap');
+:root{color-scheme:dark;--ink:#eef2ee;--paper:#101613;--panel:#18201b;--soft:#a8b5ab;--rule:#2c3830;--key:#8fd8c7;--bad:#ff9d8d;--good:#7fd6a4;
+--copper:#c97b4a;--crude:#3a2f22;--silicon:#5b7a8c;--gas:#7a9e7e;--basalt:#0b100d;
+--here:#fffdf4;--effect:#ffe04a;--cause:#bfe9ff;--title:Karantina,"Arial Narrow",sans-serif;--text:"IBM Plex Sans Hebrew",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light;--ink:#16201a;--paper:#f2f4ef;--panel:#fff;--soft:#54645a;--rule:#d3dbd2;--key:#0b6a5a;--bad:#a5281b;--good:#17693f;--basalt:#e6eae2}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--text)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+bdi{unicode-bidi:isolate}.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+header{padding:24px 20px 8px;max-width:1240px;margin:auto;display:flex;gap:16px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+h1{font-family:var(--title);font-size:50px;line-height:1;margin:0;font-weight:700}
+.q{color:var(--soft);max-width:640px;margin:8px 0 0}
+.tools{display:flex;gap:8px}.tools button,.tools input{min-height:44px;border:1px solid var(--rule);background:var(--panel);border-radius:4px;padding:0 14px;color:var(--ink)}
+main{max-width:1240px;margin:auto;padding:16px 20px 64px;display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.truth{grid-column:1/-1;font-size:19px;border-inline-start:4px solid var(--effect);padding:4px 12px;margin:0}
+.stage{position:relative;background:var(--basalt);border:1px solid var(--rule);padding:8px}
+.layer{position:relative;z-index:1;display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;padding:14px 8px;border-top:1px dashed var(--rule)}
+.layer:first-of-type{border-top:0}
+.lname{font-family:var(--title);font-size:24px;line-height:1.05;color:var(--soft)}
+.nodes{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-around}
+.node{min-height:56px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:3px;padding:8px 14px;text-align:start;transition:background .18s,border-color .18s,opacity .18s}
+.node b{display:block;font-size:17px}.node span{color:var(--soft);font-size:14px}
+.node[data-s=here]{background:var(--here);color:#141a16;border-color:var(--here)}.node[data-s=here] span{color:#46524a}
+.node[data-s=down]{border-color:var(--effect);box-shadow:inset 0 0 0 1px var(--effect)}
+.node[data-s=up]{border-color:var(--cause);box-shadow:inset 0 0 0 1px var(--cause)}
+.node[data-s=far]{opacity:.45}
+.node[data-fate=win]{border-bottom:4px solid var(--good)}.node[data-fate=lose]{border-bottom:4px solid var(--bad)}
+svg.links{z-index:0;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+svg.links path{fill:none;stroke:var(--soft);stroke-width:1.5;opacity:.35}
+svg.links path.on{stroke:var(--effect);stroke-width:2.5;opacity:1}
+svg.links path.up{stroke:var(--cause);opacity:1}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:20px;position:sticky;top:16px}
+.panel h2{font-family:var(--title);font-size:33px;margin:0;line-height:1}
+.big{font-size:24px;font-weight:800;margin:8px 0}
+.panel p{margin:8px 0}.src{color:var(--soft);font-size:14px}
+.linkrow{display:flex;justify-content:space-between;gap:8px;width:100%;min-height:44px;background:none;border:0;border-top:1px solid var(--rule);padding:10px 0;text-align:start}
+.linkrow:hover{color:var(--key)}
+section.wide{grid-column:1/-1}
+h2.sec{font-family:var(--title);font-size:33px;margin:24px 0 8px}
+.ends{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.end{min-height:96px;text-align:start;background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:12px}
+.end b{font-size:19px;display:block}.end .p{font-size:33px;font-family:var(--title)}
+.end[aria-pressed=true]{border-color:var(--effect);box-shadow:inset 0 0 0 1px var(--effect)}
+.bar{height:8px;background:var(--rule);margin-top:8px}.bar i{display:block;height:100%;background:var(--copper)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--rule)}
+th,td{padding:10px 12px;border-top:1px solid var(--rule);text-align:start;vertical-align:top}
+th{border-top:0;color:var(--soft);font-weight:600}
+tr[data-id]{cursor:pointer}tr[data-s=here]{background:color-mix(in srgb,var(--effect) 14%,var(--panel))}
+a{color:var(--key)}
+.ledger td:first-child{white-space:nowrap}
+footer{max-width:1240px;margin:auto;padding:0 20px 40px;color:var(--soft);font-size:14px}
+@media(max-width:860px){main{grid-template-columns:1fr}.panel{position:static;order:3}.stage{order:2}.truth{order:1}section.wide{order:4}.ends{grid-template-columns:1fr 1fr}
+.layer{grid-template-columns:1fr}.lname{font-size:19px}h1{font-size:40px}table{font-size:14px}th,td{padding:8px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header>
+<div><h1>הדסק</h1><p class="q">ניתוח יומי חי, לא פרקים מנותקים. האם יכולנו לפעול טוב יותר, למה ואיך. מה הגל הבא. מה החתיכה החסרה, כי מה שרואים זה 30% ממה שקורה בסתרים.</p></div>
+<div class="tools"><input id="search" type="search" placeholder="חיפוש  /" aria-label="חיפוש צומת"><button id="theme" type="button">בהיר / כהה</button></div>
+</header>
+<main>
+<p class="truth" id="truth" aria-live="polite"></p>
+<div class="stage" id="stage" aria-label="מפת שרשרת"><svg class="links" id="links" aria-hidden="true"></svg></div>
+<aside class="panel" id="panel" aria-label="פרטי צומת"></aside>
 
-<h2>השרשרת המרכזית</h2>
-<div class="map">
-<svg viewBox="0 0 960 430" width="100%" role="img" aria-label="מפת שרשרת" style="min-width:720px">
-<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#ffb454"/></marker></defs>
-<g font-family="Arial" font-size="15" fill="#e8eef5" text-anchor="middle">
-<rect x="760" y="30" width="180" height="64" rx="12" fill="#1c2836" stroke="#ffb454"/><text x="850" y="57">הייפרסקיילרים</text><text x="850" y="79" fill="#93a4b5" font-size="13">capex AI</text>
-<rect x="520" y="30" width="180" height="64" rx="12" fill="#1c2836" stroke="#7cc4ff"/><text x="610" y="57">ORCL Oracle</text><text x="610" y="79" fill="#93a4b5" font-size="13">התחייבויות · RPO</text>
-<rect x="280" y="30" width="180" height="64" rx="12" fill="#1c2836" stroke="#ff6b6b"/><text x="370" y="57">MU Micron</text><text x="370" y="79" fill="#93a4b5" font-size="13">HBM · זיכרון</text>
-<rect x="40" y="30" width="180" height="64" rx="12" fill="#1c2836" stroke="#3ddc97"/><text x="130" y="57">VST Vistra</text><text x="130" y="79" fill="#93a4b5" font-size="13">חשמל · גרעין</text>
-<rect x="760" y="180" width="180" height="64" rx="12" fill="#1c2836" stroke="#ffd166"/><text x="850" y="207">מימון וחוב</text><text x="850" y="229" fill="#93a4b5" font-size="13">10Y 5.21%</text>
-<rect x="520" y="180" width="180" height="64" rx="12" fill="#1c2836" stroke="#ffb454"/><text x="610" y="207">FCX Freeport</text><text x="610" y="229" fill="#93a4b5" font-size="13">נחושת · מכס 15%</text>
-<rect x="280" y="180" width="180" height="64" rx="12" fill="#1c2836" stroke="#7cc4ff"/><text x="370" y="207">ET Energy Transfer</text><text x="370" y="229" fill="#93a4b5" font-size="13">גז · צינורות</text>
-<rect x="40" y="180" width="180" height="64" rx="12" fill="#1c2836" stroke="#ff6b6b"/><text x="130" y="207">הורמוז · OXY</text><text x="130" y="229" fill="#93a4b5" font-size="13">ברנט 90.33 · טריגר 95</text>
-<rect x="400" y="320" width="220" height="64" rx="12" fill="#241a3a" stroke="#c4a7ff"/><text x="510" y="347">החתיכה החסרה</text><text x="510" y="369" fill="#c4a7ff" font-size="13">מה לא נאמר בגלוי?</text>
-</g>
-<g stroke="#ffb454" stroke-width="2" fill="none">
-<path d="M760 62 L706 62" marker-end="url(#ar)"/><path d="M520 62 L466 62" marker-end="url(#ar)"/>
-<path d="M280 62 L226 62" marker-end="url(#ar)"/>
-<path d="M850 94 L850 174" marker-end="url(#ar)"/><path d="M760 212 L706 212" marker-end="url(#ar)"/>
-<path d="M520 212 L466 212" marker-end="url(#ar)"/><path d="M280 212 L226 212" marker-end="url(#ar)"/>
-<path d="M610 94 L610 174" marker-end="url(#ar)"/><path d="M370 94 L370 174" marker-end="url(#ar)"/>
-<path d="M130 94 L130 174" marker-end="url(#ar)"/>
-</g>
-<g stroke="#c4a7ff" stroke-width="1.5" stroke-dasharray="5 5" fill="none">
-<path d="M510 320 L610 250"/><path d="M470 320 L370 250"/><path d="M550 320 L850 250"/>
-</g>
-</svg></div>
-<div class="mchain" aria-label="מפת שרשרת"><div class="mlayer">שכבת הביקוש</div><button class="mnode" data-node="הייפרסקיילרים" style="border-color:#ffb454">הייפרסקיילרים<small>capex AI</small></button><div class="marrow">↓</div><button class="mnode" data-node="ORCL Oracle" style="border-color:#7cc4ff">ORCL Oracle<small>התחייבויות · RPO</small></button><div class="marrow">↓</div><button class="mnode" data-node="MU Micron" style="border-color:#ff6b6b">MU Micron<small>HBM · זיכרון</small></button><div class="marrow">↓</div><button class="mnode" data-node="VST Vistra" style="border-color:#3ddc97">VST Vistra<small>חשמל · גרעין</small></button><div class="mlayer">השכבה שמתחת: מימון, חומרים, אנרגיה</div><button class="mnode" data-node="מימון וחוב" style="border-color:#ffd166">מימון וחוב<small>10Y 5.21%</small></button><div class="marrow">↓</div><button class="mnode" data-node="FCX Freeport" style="border-color:#ffb454">FCX Freeport<small>נחושת · מכס 15%</small></button><div class="marrow">↓</div><button class="mnode" data-node="ET Energy Transfer" style="border-color:#7cc4ff">ET Energy Transfer<small>גז · צינורות</small></button><div class="marrow">↓</div><button class="mnode" data-node="הורמוז · OXY" style="border-color:#ff6b6b">הורמוז · OXY<small>ברנט 90.33 · טריגר 95</small></button><div class="marrow">┆</div><button class="mnode miss" data-node="החתיכה החסרה">החתיכה החסרה<small>מה לא נאמר בגלוי?</small></button></div>
-<div id="nodePanel" class="card" style="margin-top:14px;border-color:var(--acc)"><h3 id="npTitle">לחץ על צומת במפה</h3><p id="npBody" class="small">כל צומת פותח את תפקידו בשרשרת, העוגן המספרי, ומה יקרה לו בכל סוף. במגע באייפון אותו דבר.</p></div>
+<section class="wide"><h2 class="sec">ארבעה סופים אפשריים</h2>
+<p>בחירת סוף צובעת את המפה: מי נהנה ומי סובל. ההסתברויות הן הערכה של הדסק, לא נתון שוק.</p>
+<div class="ends" id="ends"></div></section>
+
+<section class="wide"><h2 class="sec">תזות פתוחות</h2>
+<table id="theses"><thead><tr><th>מניה</th><th>מצב</th><th>יעד</th><th>טריגר</th><th>סטופ</th><th>דוח</th></tr></thead><tbody></tbody></table></section>
+
+<section class="wide"><h2 class="sec">ספר הצלחות וכשלונות</h2>
+<table class="ledger"><thead><tr><th>מתי</th><th>מה קרה</th><th>לקח</th></tr></thead><tbody>
+<tr><td>2026</td><td>גל הזיכרון: מחירי HBM ו־DRAM לשחקים, מי שזיהה מוקדם הרוויח.</td><td>לזהות צוואר בקבוק לפני שהוא בכותרות.</td></tr>
+<tr><td>19.12</td><td>MU נשברה מתחת לסטופ 764, התזה נשארה חיה והעסקה מתה.</td><td>סטופ הוא חלק מהתזה, לא כישלון שלה.</td></tr>
+<tr><td>1.1</td><td>מכס נחושת 15% נכנס לתוקף, FCX קפצה 12.53% ביום אחד.</td><td>תאריך מדיניות ידוע הוא קטליזטור מתוזמן.</td></tr>
+<tr><td>1.1</td><td>עדכון MU הוטמע בתוך דוח Oracle. לא מקצועי.</td><td>לכל תזה ערך משלה, מקושר, לא מוטמע.</td></tr>
+<tr><td>2.1</td><td>האיום בהורמוז עבר למסופי העקיפה, לא למצר עצמו.</td><td>למדוד זרימה, לא כותרת.</td></tr>
+</tbody></table></section>
+
+<section class="wide"><h2 class="sec">הגל הבא, מעקב</h2>
+<table><thead><tr><th>גל</th><th>אות</th><th>מה יאשר</th></tr></thead><tbody>
+<tr><td>חשמל למרכזי נתונים</td><td>חזק</td><td>חוזי PPA נוספים, מחסור PJM חוזר במכרז</td></tr>
+<tr><td>מינרלים ומכסים</td><td>חזק</td><td>החלטת סין על אדמות נדירות, 10.1</td></tr>
+<tr><td>זיכרון אחרי הגל</td><td>בינוני</td><td>מחירי DRAM קונבנציונלי, קצב עלייה מאט</td></tr>
+<tr><td>מימון התחייבויות AI</td><td>מתהווה</td><td>מי מממן באמת, ובאיזה מחיר</td></tr>
+</tbody></table></section>
+</main>
+<footer>מקורות ציבוריים מאומתים בלבד. הסתברויות וסופים הם הערכת הדסק ומסומנים ככאלה. לא ייעוץ אישי. עודכן 2.1.2027.</footer>
+
 <script>
-const NODES={
-"הייפרסקיילרים":"מקור הביקוש. capex AI הוא הברז שמזין את כל השרשרת; האטה אחת כאן מדביקה את כולם.",
-"ORCL Oracle":"המתחייבת: RPO $638B, capex $30.8B, תזרים חופשי -$24.4B. ביקוש חזק, מימון הוא השאלה.",
-"MU Micron":"החייבת למכור: HBM מכור מראש ל-2027, אבל המניה מתחת לסטופ $764. תזה חיה, עסקה מתה.",
-"VST Vistra":"צוואר הבקבוק: חוסר PJM של 16,313MW וחוזה Amazon של 1,872MW. חשמל לפני שבבים.",
-"מימון וחוב":"המשתנה הרוחבי: 10Y ב-5.21%. כל התחייבות בלי מזומן מתומחרת מולו.",
-"FCX Freeport":"המדיניות כמחיר: מכס נחושת 15% מהיום. נחושת היא החיווט של כל מרכז נתונים.",
-"ET Energy Transfer":"מולקולת הגז: צינורות וחלוקה 7.0%, גיבוי לחשמל AI וסיפור LNG אירופי.",
-"הורמוז · OXY":"נתיב האנרגיה: ברנט 90.33, טריגר 95. פרמיה מתפוררת כל עוד הזרימה לא נעצרת.",
-"החתיכה החסרה":"מה לא נאמר בגלוי: תנאי מימון, מחירי HBM סגורים, תורי חיבור לרשת. שם הדבש."};
-document.querySelectorAll('.map svg rect').forEach(r=>{
- r.style.cursor='pointer';
- r.addEventListener('click',()=>{
-  const t=r.nextElementSibling?r.nextElementSibling.textContent:'';
-  document.getElementById('npTitle').textContent=t;
-  document.getElementById('npBody').textContent=NODES[t]||'צומת בשרשרת.';
-  document.getElementById('nodePanel').scrollIntoView({behavior:'smooth',block:'nearest'});
- });
-});
-document.querySelectorAll('.mnode').forEach(b=>b.addEventListener('click',()=>{
- const t=b.dataset.node;
- document.getElementById('npTitle').textContent=t;
- document.getElementById('npBody').textContent=NODES[t]||'צומת בשרשרת.';
- document.getElementById('nodePanel').scrollIntoView({behavior:'smooth',block:'nearest'});
-}));
+const LAYERS=[["demand","ביקוש"],["commit","התחייבויות"],["silicon","שבבים"],["physical","פיזי"],["energy","אנרגיה"],["finance","מימון"]];
+const NODES=[
+{id:"hyper",layer:"demand",name:"הייפרסקיילרים",sub:"capex AI",big:"המנוע",why:"הם קונים את כל השרשרת. כל התחייבות מתחתיהם נולדת מהתקציב שלהם.",src:"דוחות חברות, ציבורי"},
+{id:"orcl",layer:"commit",name:"Oracle",sub:"מתחייבת",big:"RPO עצום, מזומן חופשי שלילי",why:"מתחייבת בלי מזומן זמין. אם המימון מתייקר, ההתחייבות היא הסיכון.",src:"דוח Oracle, 19.12"},
+{id:"mu",layer:"silicon",name:"Micron · MU",sub:"חייבת למכור",big:"תזה חיה, עסקה מתה",why:"חייבת להראות למשקיעים שהיא סגורה על הייפרסקיילרים. מתחת ל־764 אין כניסה, מעל 806.37 התזמון חוזר.",src:"דוח MU, עודכן 31.12",href:"site/micron-2026-12-19.html"},
+{id:"vst",layer:"physical",name:"Vistra · VST",sub:"חשמל",big:"יעד 185",why:"חשמל לפני שבבים. חוזה גרעיני עם Amazon, 1,872MW מ־1.1.2027, ומחסור PJM של 16,313MW.",src:"דוח VST, 31.12",href:"site/vistra-vst-2026-12-31.html"},
+{id:"fcx",layer:"physical",name:"Freeport · FCX",sub:"נחושת",big:"יעד 64",why:"מכס 15% על נחושת מזוקקת מ־1.1.2027, 30% מ־2028. מלאי אמריקאי של כ־1.7Mt הוא הבלם.",src:"דוח FCX, 1.1",href:"site/freeport-fcx-2027-01-01.html"},
+{id:"et",layer:"energy",name:"Energy Transfer · ET",sub:"גז",big:"ערך 23.0",why:"אגרה על מולקולת הגז. איסור LNG רוסי באירופה מ־1.1 דוחף ביקוש לגז אמריקאי.",src:"בחירת אנרגיה, 29.12"},
+{id:"oxy",layer:"energy",name:"Occidental · OXY",sub:"נפט",big:"יעד 66",why:"התנאי התהפך: Brent מעל 95 בסוף שבוע דליל אחרי תקיפות איראן. לא רודפים אחרי פער פתיחה.",src:"דוח OXY, 2.1",href:"site/occidental-oxy-2027-01-02.html"},
+{id:"hormuz",layer:"energy",name:"הורמוז",sub:"צוואר בקבוק",big:"10.9 מול 17.1",why:"זרימה במיליון חביות ליום מול לפני המלחמה. האיום עבר למסופי העקיפה, לא למצר.",src:"Kpler, דיווח 2.1"},
+{id:"rates",layer:"finance",name:"מימון 5.21%",sub:"משתנה רוחבי",big:"10Y סגירת שנה",why:"מתמחר כל התחייבות בלי מזומן. סגירת סוף שנה ראשונה מעל 5% מאז 2001.",src:"שוק, 31.12"}];
+const EDGES=[["hyper","orcl","תקציב capex הופך להתחייבויות ענן"],["orcl","mu","ענן צריך HBM, ומהר"],["hyper","mu","חוזי הייפרסקייל ישירים"],["hyper","vst","מרכז נתונים צריך חשמל לפני שבבים"],["vst","et","תחנות גז שורפות גז"],["fcx","vst","נחושת בכל כבל ושנאי"],["hormuz","oxy","שיבוש זרימה מעלה Brent"],["hormuz","et","LNG מתחרה על אותה מולקולה"],["rates","orcl","מימון יקר מייקר התחייבות"],["rates","hyper","היוון capex עתידי"],["mu","hyper","אספקת HBM קובעת קצב בנייה"]];
+const ENDS=[
+{id:"hold",name:"השרשרת מחזיקה",p:38,trig:"capex ממשיך, מימון נפתח",win:["hyper","orcl","mu","vst"],lose:[]},
+{id:"crack",name:"סדק מימון",p:27,trig:"מרווחי אשראי מתרחבים",win:["vst","fcx"],lose:["orcl","mu","hyper"]},
+{id:"bottle",name:"צוואר בקבוק פיזי מנצח",p:20,trig:"חשמל או נחושת עוצרים פרויקטים",win:["vst","fcx","et"],lose:["hyper","orcl"]},
+{id:"energy",name:"שוק אנרגיה נשבר",p:15,trig:"סגירת Brent מעל 95, פגיעה במסופים",win:["oxy","et"],lose:["hyper","mu"]}];
+const THESES=[
+["fcx","FCX","חיה","64","עד 52, או סגירה מעל 57.50","סגירה מתחת 48.50","site/freeport-fcx-2027-01-01.html"],
+["vst","VST","חיה","185","עד 150","סגירה מתחת 128","site/vistra-vst-2026-12-31.html"],
+["mu","MU","תזה חיה, עסקה מתה","1,080","חזרה מעל 806.37","מתחת 764 אין כניסה","site/micron-2026-12-19.html"],
+["oxy","OXY","חיה, הוקדמה 2.1","66","נסיגה עד 55, או סגירה מעל 57.50","סגירה מתחת 46","site/occidental-oxy-2027-01-02.html"]];
+let at="mu", end="hold";
+const byId=id=>NODES.find(n=>n.id===id);
+function reach(dir){const seen=new Map();let frontier=[at];
+ for(let d=0;d<3;d++){const next=[];for(const [a,b] of EDGES){const [f,t]=dir>0?[a,b]:[b,a];
+  if(frontier.includes(f)&&!seen.has(t)&&t!==at){seen.set(t,d+1);next.push(t)}}frontier=next}return seen}
+const stage=document.getElementById('stage'),panel=document.getElementById('panel'),truth=document.getElementById('truth');
+for(const [lid,lname] of LAYERS){const row=document.createElement('div');row.className='layer';
+ row.innerHTML=`<div class="lname">${lname}</div>`;const ns=document.createElement('div');ns.className='nodes';
+ for(const n of NODES.filter(x=>x.layer===lid)){const b=document.createElement('button');b.className='node';b.dataset.id=n.id;
+  b.innerHTML=`<b>${n.name}</b><span>${n.sub}</span>`;b.onclick=()=>go(n.id);ns.append(b)}
+ row.append(ns);stage.append(row)}
+const endsEl=document.getElementById('ends');
+for(const e of ENDS){const b=document.createElement('button');b.className='end';b.dataset.id=e.id;
+ b.innerHTML=`<span class="p num">${e.p}%</span><b>${e.name}</b><span>${e.trig}</span><div class="bar"><i style="width:${e.p}%"></i></div>`;
+ b.onclick=()=>{end=e.id;paint()};endsEl.append(b)}
+const tbody=document.querySelector('#theses tbody');
+for(const t of THESES){const tr=document.createElement('tr');tr.dataset.id=t[0];
+ tr.innerHTML=`<td><bdi>${t[1]}</bdi></td><td>${t[2]}</td><td class="num">${t[3]}</td><td>${t[4]}</td><td>${t[5]}</td><td><a href="${t[6]}">דוח</a></td>`;
+ tr.onclick=ev=>{if(ev.target.tagName!=='A')go(t[0])};tbody.append(tr)}
+function drawLinks(down,up){const svg=document.getElementById('links'),sr=stage.getBoundingClientRect();
+ svg.setAttribute('viewBox',`0 0 ${sr.width} ${sr.height}`);let h='';
+ for(const [a,b] of EDGES){const ea=stage.querySelector(`[data-id="${a}"]`),eb=stage.querySelector(`[data-id="${b}"]`);
+  if(!ea||!eb)continue;const ra=ea.getBoundingClientRect(),rb=eb.getBoundingClientRect();
+  const x1=ra.left-sr.left+ra.width/2,y1=ra.top-sr.top+ra.height/2,x2=rb.left-sr.left+rb.width/2,y2=rb.top-sr.top+rb.height/2;
+  const cls=(a===at||down.has(a))&&down.has(b)?'on':(b===at||up.has(b))&&up.has(a)?'up':'';
+  h+=`<path class="${cls}" d="M${x1} ${y1} C ${x1} ${(y1+y2)/2}, ${x2} ${(y1+y2)/2}, ${x2} ${y2}"/>`}
+ svg.innerHTML=h}
+function paint(){const down=reach(1),up=reach(-1),e=ENDS.find(x=>x.id===end);
+ for(const el of stage.querySelectorAll('.node')){const id=el.dataset.id;
+  el.dataset.s=id===at?'here':down.has(id)?'down':up.has(id)?'up':'far';
+  el.dataset.fate=e.win.includes(id)?'win':e.lose.includes(id)?'lose':''}
+ for(const b of endsEl.children)b.setAttribute('aria-pressed',b.dataset.id===end);
+ for(const tr of tbody.children)tr.dataset.s=tr.dataset.id===at?'here':'';
+ const n=byId(at);
+ truth.textContent=`${n.name}: משפיע על ${down.size} צמתים, מושפע מ־${up.size}. בסוף "${e.name}" (${e.p}%, הערכה) הוא ${e.win.includes(at)?'נהנה':e.lose.includes(at)?'סובל':'לא במרכז'}.`;
+ const rows=EDGES.filter(([a,b])=>a===at||b===at).map(([a,b,why])=>{
+  const other=a===at?b:a;return `<button class="linkrow" data-go="${other}"><span>${a===at?'←':'→'} ${byId(other).name}</span><span>${why}</span></button>`}).join('');
+ panel.innerHTML=`<h2>${n.name}</h2><div class="big">${n.big}</div><p>${n.why}</p><p class="src">מקור: ${n.src}</p>${n.href?`<p><a href="${n.href}">לדוח המלא</a></p>`:''}${rows}`;
+ panel.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+ drawLinks(down,up)}
+function go(id){at=id;paint()}
+document.getElementById('theme').onclick=()=>{const r=document.documentElement;
+ r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';paint()};
+const search=document.getElementById('search');
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}
+ if(e.key==='Escape')search.blur()});
+search.oninput=()=>{const q=search.value.trim().toLowerCase();if(!q)return;
+ const hit=NODES.find(n=>(n.name+n.sub).toLowerCase().includes(q));if(hit)go(hit.id)};
+addEventListener('resize',paint);document.fonts?.ready.then(paint);paint();
 </script>
-<p class="small">קריאה מימין לשמאל: ביקוש AI מושך התחייבויות ענן, אלה מושכות זיכרון וחשמל, ומתחת הכול יושבים מימון, נחושת, גז ונתיבי אנרגיה. קו מקווקו = השערה על חוליה נסתרת.</p>
-
-<h2>הצמתים, עם עוגנים</h2>
-<div class="grid">
-<div class="card"><h3><span class="tick">ORCL</span> Oracle — המתחייבת</h3><span class="badge fact">עובדה מהדוח</span>
-<p>הכנסות <span class="num">$22.1B</span>, OCI <span class="num">$10.0B (+146%)</span>, RPO <span class="num">$638B</span> בירידה רבעונית, capex <span class="num">$30.8B</span>, תזרים חופשי <span class="num">-$24.4B</span>. ביקוש התחזק, תשואה על הון נחלשה.</p>
-<p class="small">תפקיד בשרשרת: מתחייבת קדימה, מממנת אחר כך. כל עיכוב במימון או בלקוח אחד גדול מדביק את כל מי שמתחתיה.</p></div>
-<div class="card"><h3><span class="tick">MU</span> Micron — החייבת למכור</h3><span class="badge watch">תזה חיה, עסקה מתה</span>
-<p>סגירה <span class="num">$698.22</span>, מתחת לסטופ <span class="num">$764</span>. ערך משוקלל <span class="num">$857</span>. HBM מכור מראש ל־2027, DRAM קונבנציונלי מאט, NAND יורד <span class="num">3–8%</span> ברבעון הראשון לפי TrendForce.</p>
-<p class="small">תפקיד בשרשרת: חייבת להראות סגירה על הייפרסקיילרים. אם לקוח ענן אחד מהסס, סיפור ה־HBM כולו מתומחר מחדש.</p></div>
-<div class="card"><h3><span class="tick">VST</span> Vistra — צוואר הבקבוק</h3><span class="badge fact">תזה חיה</span>
-<p>PJM נסגר בתקרה, חוסר <span class="num">16,313MW</span>. חוזה Amazon גרעיני <span class="num">1,872MW</span> ל־20 שנה בתוקף מ־1.1.2027. יעד <span class="num">$185</span>, סטופ מתחת <span class="num">$128</span>.</p>
-<p class="small">תפקיד בשרשרת: כל שרת נוסף צריך חשמל לפני שהוא צריך שבב. מי שמחזיק ייצור קיים גובה שכר דירה.</p></div>
-<div class="card"><h3><span class="tick">FCX</span> Freeport — המדיניות כמחיר</h3><span class="badge fact">תזה חיה</span>
-<p>מכס נחושת מזוקקת <span class="num">15%</span> מ־1.1.2027, <span class="num">30%</span> מ־2028. סגירה <span class="num">$56.30 (+12.53%)</span>, יעד <span class="num">$64</span>, סטופ מתחת <span class="num">$48.50</span>.</p>
-<p class="small">תפקיד בשרשרת: נחושת היא החיווט של כל מרכז נתונים וכל רשת. מכס הופך גיאולוגיה אמריקאית לפרמיה, ומלאי ~<span class="num">1.7Mt</span> הוא הבלם.</p></div>
-<div class="card"><h3><span class="tick">ET</span> · <span class="tick">OXY</span> · <span class="tick">NEE</span> — מולקולת הגז</h3><span class="badge watch">מעקב</span>
-<p>ET: ערך <span class="num">$23.0</span> מול <span class="num">$19.58</span>, חלוקה <span class="num">7.0%</span>, אבל MLP עם K-1. OXY: ערך <span class="num">$63.7</span> מול <span class="num">$53.06</span>, תלוי בזרימת הורמוז. NEE: תמיכה <span class="num">80–82</span> היא הכניסה, סגירה מתחת <span class="num">79</span> מבטלת.</p>
-<p class="small">תפקיד בשרשרת: גז הוא הגיבוי של חשמל ל־AI כשגרעין לא מספיק, וגם סיפור ה־LNG האירופי אחרי איסור רוסי מ־1.1.2027.</p></div>
-<div class="card"><h3>מימון — המשתנה הרוחבי</h3><span class="badge fact">עובדה</span>
-<p>תשואת 10 שנים <span class="num">5.21%</span>, סגירת סוף שנה ראשונה מעל <span class="num">5%</span> מאז 2001. S&amp;P 500 סגר שנה ב־<span class="num">7,265.61</span>.</p>
-<p class="small">תפקיד בשרשרת: כל התחייבות בלי מזומן מתומחרת מול 5.21%. עליית תשואה נוספת היא טריגר רוחבי לכל הצמתים בבת אחת.</p></div>
-</div>
-
-<h2>סופים אפשריים</h2>
-<table><tr><th>סוף</th><th>הסתברות</th><th>טריגר</th><th>נהנים</th><th>סובלים</th></tr>
-<tr><td><b>השרשרת מחזיקה</b> — capex ממשיך, מימון נסגר, HBM וחשמל נמכרים מראש</td><td><span class="num">38%</span><div class="bar"><i style="width:38%"></i></div></td><td>MU סגירה מעל <span class="num">$806.37</span>; ORCL תזרים מתייצב</td><td class="win">MU, VST, FCX, ET</td><td class="lose">מי שמחוץ לשרשרת, שורטים על AI</td></tr>
-<tr><td><b>סדק מימון</b> — התחייבות אחת גדולה לא ממומנת בזמן, שרשרת ההזמנות קופאת</td><td><span class="num">27%</span><div class="bar"><i style="width:27%"></i></div></td><td>10Y מעל <span class="num">5.5%</span> או הנפקת חוב כושלת של שחקן ענן</td><td class="win">מזומן, VST עם חוזים חתומים</td><td class="lose">ORCL, MU, ספקי ציוד</td></tr>
-<tr><td><b>צוואר בקבוק פיזי מנצח</b> — חשמל ונחושת הם המחיר, לא השבב</td><td><span class="num">20%</span><div class="bar"><i style="width:20%"></i></div></td><td>מכרז PJM הבא שוב בתקרה; פרמיית נחושת אמריקאית מתרחבת</td><td class="win">VST, FCX, ET, NEE</td><td class="lose">הייפרסקיילרים, צרכני חשמל תעשייתיים</td></tr>
-<tr><td><b>שוק אנרגיה נשבר</b> — הורמוז נסגר באמת, ברנט מעל טריגר</td><td><span class="num">15%</span><div class="bar"><i style="width:15%"></i></div></td><td>ברנט סגירה מעל <span class="num">$95</span> עם עצירת זרימה מאומתת</td><td class="win">OXY, ET, יצרני גז אמריקאי</td><td class="lose">תעופה, כימיה, אירופה, כל שרשרת ה־AI דרך עלות חשמל</td></tr>
-</table>
-<p class="small">הסתברויות הן אומדני דסק, סכומן 100%, ומתעדכנות רק כשטריגר מתממש או מתבטל.</p>
-
-<h2>החתיכות החסרות — השערות</h2>
-<div class="grid">
-<div class="card"><span class="badge hyp">השערה</span><h3>מי מממן את ההתחייבויות באמת?</h3><p>ה־RPO גלוי, תנאי המימון לא. אם המימון הוא חוב פרטי עם תנאי יציאה, הסדק יופיע קודם בשוק האשראי, לא בדוח רבעוני. מעקב: מרווחי אשראי של שחקני ענן ומרכזי נתונים.</p></div>
-<div class="card"><span class="badge hyp">השערה</span><h3>כמה HBM באמת סגור, ובאיזה מחיר?</h3><p>״מכור מראש ל־2027״ גלוי, המחיר והגמישות לא. אם החוזים גמישים כלפי מטה, ירידת DRAM קונבנציונלי תדלוף ל־HBM מהר מהצפוי.</p></div>
-<div class="card"><span class="badge hyp">השערה</span><h3>חשמל לפני שבבים</h3><p>ייתכן שהמגבלה האמיתית של גל ה־AI הבא אינה שבבים אלא חיבור לרשת: תורים, שנאים, נחושת. אם כן, VST ו־FCX הן לא ״נגזרות AI״ אלא השער עצמו.</p></div>
-<div class="card"><span class="badge hyp">השערה</span><h3>צוק האדמות הנדירות ב־10.1</h3><p>אין הודעת הארכה מסין. אם ההגבלה חוזרת, שרשרת המנועים, הרובוטיקה וההגנה מתומחרת מחדש לפני שזה מגיע לכותרות.</p></div>
-</div>
-
-<h2>שאלת הדסק על המפה הזו</h2>
-<p>האם יכולנו לראות את גל הזיכרון של 2026 מוקדם יותר, מהשרשרת ולא מהמחיר? מה הגל הבא שהמפה מראה לפני שהוא מתומחר? ואיזה שחקן עדיין לא על המגרש שלנו, אבל הסוף הבא יכניס אותו?</p>
-<p class="small">מחקר ציבורי ממקורות מאומתים בלבד, השערות מסומנות כהשערות. אינו ייעוץ השקעות אישי. <a href="../index.html">חזרה לדסק ←</a></p>
-</div></body></html>
+</body></html>
